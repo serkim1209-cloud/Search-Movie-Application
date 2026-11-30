@@ -9,12 +9,13 @@ type Movie = {
 type MoviesResponse = {
   results: Movie[];
 };
-
-import getMovies from "../lib/movies";
+import {format} from "date-fns"
+import {ru} from "date-fns/locale"
+import getMovies from "../../lib/movies";
 import Image from "next/image";
 import { Card, Button } from "antd";
 
-export default async function MovieList() {
+export default async function MovieCard() {
   const data: MoviesResponse = await getMovies();
 
   return (
@@ -40,11 +41,7 @@ export default async function MovieList() {
                 {movie.title}
               </h1>
               <time className="text-[#827E7E]">
-                {new Date(movie.release_date).toLocaleDateString("en-US", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })}
+         {format(movie.release_date,"dd MMMM yyyy",{locale: ru,})}
               </time>
               <div className="flex gap-2">
                 <Button className="!w-[55px] !h-[20px] !text-[12px] !rounded-none !bg-amber-50 !text-[#827E7E] ">

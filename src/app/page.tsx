@@ -1,4 +1,4 @@
-import MovieList from "./movieList/page";
+import MovieList from "./components/movieList/movieLIst";
 import { Suspense } from "react";
 
 
