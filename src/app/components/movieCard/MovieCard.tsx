@@ -1,5 +1,5 @@
 type Props = {
-  poster: string;
+  poster: string|null;
   title: string;
   date: string;
   overview: string;
@@ -19,7 +19,7 @@ export default async function MovieCard({
     <Card
       styles={{ body: { padding: 0 } }}
       hoverable
-      className="!border-0 !rounded-none shadow-lg w-[451px] h-[279px]  "
+      className="!border-0 !rounded-none shadow-lg w-[451px] h-[274px]  "
     >
       <div className="flex">
         <div>
@@ -33,7 +33,7 @@ export default async function MovieCard({
         <div className="p-4">
           <h1 className=" max-w-[228px] text-[15px] font-medium">{title}</h1>
           <time className="text-[#827E7E]">
-            {format(new Date(date), "dd MMMM yyyy", { locale: ru })}
+            {format(date, "dd MMMM yyyy", { locale: ru })}
           </time>
           <div className="flex gap-2">
             <Button className="!w-[55px] !h-[20px] !text-[12px] !rounded-none !bg-amber-50 !text-[#827E7E] ">

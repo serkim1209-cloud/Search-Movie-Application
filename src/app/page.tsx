@@ -1,11 +1,12 @@
 import MovieList from "./components/movieList/movieLIst";
 import { Suspense } from "react";
-
-
+import Loading from "./components/spin/spin";
+import Network from "./components/networkStatus/NetworkStatus";
 export default function Home() {
   return (
     <div>
-      <Suspense fallback={<div className="p-6 text-[30px] text-gray-500 animate-pulse">Загрузка фильмов...</div>}>
+      <Suspense fallback={<Loading />}>
+      <Network/>
         <MovieList />
       </Suspense>
     </div>

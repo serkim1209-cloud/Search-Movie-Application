@@ -17,10 +17,7 @@ export default async function getMovies(){
             Authorization:`Bearer ${token}`
         }
     });
-   if (!res.ok) {
-      const details = await res.text();
-      throw new Error(`TMDB ошибка ${res.status}: ${details}`);
-    }
+
     
     return await res.json();
     }catch{
